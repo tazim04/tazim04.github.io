@@ -5,13 +5,15 @@ const Projects = () => {
     {
       title: "Ottawa CrimeLens",
       description:
-        "A full-stack distributed system designed to analyze Ottawa crime data across spatial grids and surface anomalous activity patterns. Consists of many microservices for data ingestion, processing, and anomaly detection, utilizing AWS services for scalability and reliability.",
+        "A crime analytics platform serving 1.3k+ monthly visitors through a React and MapLibre dashboard. Orchestrates daily ingestion and grid-level anomaly scoring for 200k+ crime records using AWS and PostGIS, retrains an Isolation Forest model weekly, and publishes models to S3. A Spring Boot API runs on a Debian VM in a Proxmox homelab, exposed through Cloudflare Tunnel.",
       technologies: [
         "Spring Boot (Java)",
-        "Python (Scklearn, Pandas)",
-        "React",
+        "Python (scikit-learn, Pandas)",
+        "React / MapLibre",
         "TypeScript",
-        "AWS (ECS, S3, Step Functions, EventBridge)"
+        "PostGIS / PostgreSQL",
+        "Docker / Proxmox",
+        "AWS (ECS Fargate, S3, Step Functions, EventBridge)"
       ],
       thumbnail: "./projects/ottawaCrimeLens.png",
       link: "https://www.ottawacrimelens.ca/",
@@ -20,7 +22,7 @@ const Projects = () => {
     {
       title: "TalentSync",
       description:
-        "Built a Chrome extension that uses Llama 3 to score resumes against job listings, enhancing job search. Designed a serverless architecture with AWS Lambda, S3, and API Gateway for scalable scraping and matching via Playwright and Groq, securing endpoints with Google OAuth and Cognito.",
+        "Built a Chrome extension backed by AWS Lambda, API Gateway, and S3 to extract LinkedIn job data, compare postings with saved resumes, and return LLM-powered match scores and skill-gap insights.",
       technologies: [
         "React",
         "TypeScript",
@@ -50,8 +52,8 @@ const Projects = () => {
     {
       title: "SESA Website",
       description:
-        "Leading a team of developers to build and maintain the Software Engineering Student Association (SESA) website with Next.js and TypeScript. Implemented backend services for a resources page centralizing 200+ academic resources and developed reusable components aligned with Figma designs.",
-      technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase (PostgreSQL)", "Drizzle ORM"],
+        "Led a team of 5 developers building a Next.js and TypeScript platform serving 500+ Software Engineering students. Built backend services with Firebase Auth, Firestore, and Cloud Storage to support admin workflows.",
+      technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Firebase Auth", "Firestore", "Cloud Storage"],
       thumbnail: "./projects/sesa.png",
       link: "https://sesa-aegl.ca",
       source: "https://github.com/uOttawaSESA/sesa-website",
