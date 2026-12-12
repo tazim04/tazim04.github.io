@@ -5,15 +5,17 @@ const Projects = () => {
     {
       title: "Ottawa CrimeLens",
       description:
-        "A crime analytics platform serving 1.3k+ monthly visitors through a React and MapLibre dashboard. Orchestrates daily ingestion and grid-level anomaly scoring for 200k+ crime records using AWS and PostGIS, retrains an Isolation Forest model weekly, and publishes models to S3. A Spring Boot API runs on a Debian VM in a Proxmox homelab, exposed through Cloudflare Tunnel.",
+        "A crime analytics platform serving 1.3k+ monthly visitors through a React and MapLibre dashboard. Docker images stored in Amazon ECR run as ECS Fargate tasks, with EventBridge schedules triggering daily ingestion and anomaly scoring through Step Functions and weekly Isolation Forest training. Services process 200k+ crime records in PostGIS and publish trained models to S3 for scoring. A Spring Boot REST API serves crime records, grid statistics, and anomaly scores from a Debian VM in a Proxmox homelab, exposed through Cloudflare Tunnel.",
       technologies: [
         "Spring Boot (Java)",
         "Python (scikit-learn, Pandas)",
         "React / MapLibre",
         "TypeScript",
         "PostGIS / PostgreSQL",
-        "Docker / Proxmox",
-        "AWS (ECS Fargate, S3, Step Functions, EventBridge)"
+        "Docker",
+        "AWS (ECR, ECS Fargate, Step Functions, EventBridge, S3)",
+        "Debian / Proxmox",
+        "Cloudflare Tunnel",
       ],
       thumbnail: "./projects/ottawaCrimeLens.png",
       link: "https://www.ottawacrimelens.ca/",
