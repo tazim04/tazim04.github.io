@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
+  <g fill="#cbd5e1">
+    <circle cx="27" cy="46" r="0.8"/><circle cx="143" cy="91" r="0.6"/>
+    <circle cx="289" cy="32" r="0.9"/><circle cx="431" cy="114" r="0.7"/>
+    <circle cx="583" cy="59" r="1"/><circle cx="83" cy="213" r="0.6"/>
+    <circle cx="219" cy="176" r="0.9"/><circle cx="354" cy="249" r="0.7"/>
+    <circle cx="512" cy="201" r="0.6"/><circle cx="611" cy="312" r="0.8"/>
+    <circle cx="39" cy="379" r="0.9"/><circle cx="173" cy="327" r="0.6"/>
+    <circle cx="302" cy="409" r="0.8"/><circle cx="459" cy="361" r="1"/>
+    <circle cx="557" cy="454" r="0.7"/><circle cx="109" cy="516" r="0.8"/>
+    <circle cx="245" cy="583" r="0.6"/><circle cx="386" cy="538" r="0.9"/>
+    <circle cx="481" cy="613" r="0.6"/><circle cx="618" cy="571" r="0.8"/>
+  </g>
+  <g fill="#dbeafe" opacity=".55">
+    <path d="m431 110 .45 3.55 2.55.45-2.55.45L431 118l-.45-3.55L428 114l2.55-.45Z"/>
+    <path d="m109 512 .4 3.6 2.6.4-2.6.4-.4 3.6-.4-3.6-2.6-.4 2.6-.4Z"/>
+    <path d="m611 309 .35 2.65 2.65.35-2.65.35-.35 2.65-.35-2.65-2.65-.35 2.65-.35Z"/>
+  </g>
+</svg>
