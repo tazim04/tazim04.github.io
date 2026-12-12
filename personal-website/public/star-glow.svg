@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#f8fafc" stop-opacity=".9"/>
+      <stop offset=".12" stop-color="#dbeafe" stop-opacity=".65"/>
+      <stop offset=".35" stop-color="#a5b4fc" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#93c5fd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rays">
+      <stop stop-color="#fff"/>
+      <stop offset=".3" stop-color="#e0e7ff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#a5b4fc" stop-opacity="0"/>
+    </radialGradient>
+    <g id="star">
+      <circle r="12" fill="url(#halo)"/>
+      <path d="M0-9 1-1 7 0 1 1 0 9-1 1-7 0-1-1Z" fill="url(#rays)"/>
+      <path d="m-3.5-3.5 3 2.8 4-3.3-2.8 4 2.8 3.5-4-2.8-3 2.8 2.8-4Z" fill="url(#rays)" opacity=".3"/>
+      <circle r=".85" fill="#fff"/>
+    </g>
+  </defs>
+  <use href="#star" transform="translate(289 32) scale(1.1)"/>
+  <use href="#star" transform="translate(583 59) scale(.65) rotate(18)" opacity=".8"/>
+  <use href="#star" transform="translate(219 176) scale(.75) rotate(-12)"/>
+  <use href="#star" transform="translate(39 379) scale(.6) rotate(22)" opacity=".85"/>
+  <use href="#star" transform="translate(459 361) scale(1) rotate(8)"/>
+  <use href="#star" transform="translate(386 538) scale(.85) rotate(-15)"/>
+</svg>

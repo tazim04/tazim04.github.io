@@ -88,16 +88,16 @@ const Projects = () => {
   ];
 
   return (
-    <div className="2xl:w-1/2 md:w-5/6 w-11/12 relative 2xl:right-80 md:right-20">
+    <div className="min-w-0 2xl:w-1/2 md:w-5/6 w-11/12 relative 2xl:right-80 xl:right-20">
       <h1 className="text-left text-2xl">
         <span className="text-rose-500 glow-text">02.</span> Projects
       </h1>
 
       <hr className="h-px my-8 bg-gray-200 border-0 dark:bg-gray-700" />
 
-      <div className="bg-gray-300 bg-opacity-5 rounded-lg p-7">
-        {projects.map((proj, index) => (
-          <div key={index} className="mb-6">
+      <div className="bg-gray-300 bg-opacity-5 rounded-lg p-3 sm:p-5 md:p-7">
+        {projects.map((proj) => (
+          <div key={proj.title} className="mb-6 last:mb-0">
             <Project project={proj} />
           </div>
         ))}

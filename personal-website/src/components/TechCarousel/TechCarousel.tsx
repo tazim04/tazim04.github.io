@@ -1,3 +1,4 @@
+import { useReducedMotion } from "framer-motion";
 import { useState } from "react";
 import Marquee from "react-fast-marquee";
 import "./TechCarousel.css";
@@ -17,26 +18,28 @@ const icons = [
 ];
 
 const TechCarousel = () => {
+  const reducedMotion = useReducedMotion();
   const [hoveredIcon, setHoveredIcon] = useState<string | null>(null);
 
   return (
-    <div className="md:w-[95%] w-full md:mx-auto overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-200px),transparent_100%)]">
+    <div className="md:w-[95%] w-full md:mx-auto overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_12%,_black_88%,transparent_100%)]">
       <Marquee
+        play={!reducedMotion}
         gradient={false}
         speed={50} // Adjust the speed as needed
         pauseOnHover={true} // Pauses on hover
       >
-        {icons.map((icon, index) => (
+        {icons.map((icon) => (
           <div
-            key={index}
-            className="flex-shrink-0 mx-14 py-1"
+            key={icon}
+            className="flex-shrink-0 mx-6 md:mx-14 py-1"
             onMouseEnter={() => setHoveredIcon(icon)}
             onMouseLeave={() => setHoveredIcon(null)}
           >
             <img
               src={icon}
-              alt={`Icon ${index}`}
-              className={`md:h-24 h-20 transition-all ease-in-out hover:-translate-y-1 ${
+              alt={icon.split("/").pop()?.replace(".png", "") ?? "Technology"}
+              className={`md:h-24 h-14 transition-all ease-in-out hover:-translate-y-1 ${
                 icon === "/icons/github.png" ? "invert" : ""
               } ${
                 hoveredIcon && hoveredIcon !== icon

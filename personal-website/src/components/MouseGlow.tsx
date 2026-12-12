@@ -1,17 +1,22 @@
+import { useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 const MouseGlow = () => {
+  const reducedMotion = useReducedMotion();
   const [position, setPosition] = useState({ x: 0, y: 0 });
 
   // track mouse movement
   useEffect(() => {
+    if (reducedMotion) return;
     const handleMouseMove = (event: MouseEvent) => {
       setPosition({ x: event.clientX, y: event.clientY });
     };
 
     window.addEventListener("mousemove", handleMouseMove);
     return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
+  }, [reducedMotion]);
+
+  if (reducedMotion) return null;
 
   return (
     <div

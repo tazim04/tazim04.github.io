@@ -7,3 +7,97 @@
 :root {
   background-color: #0f172a;
 }
+
+/* Two small, cached SVG tiles; only the glow layer's opacity animates. */
+body {
+  isolation: isolate;
+  position: relative;
+  min-height: 100vh;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: repeat;
+  background-size: 640px 640px;
+}
+
+body::before {
+  background-image: url("/stars.svg");
+  opacity: 0.5;
+}
+
+body::after {
+  background-image: url("/star-glow.svg");
+  opacity: 0.45;
+}
+
+@keyframes star-glow {
+  from { opacity: 0.25; }
+  to { opacity: 0.75; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body::after {
+    animation: star-glow 5s ease-in-out infinite alternate;
+  }
+
+  /* Native scroll timelines create depth without scroll listeners or React updates.
+     Other browsers retain a star field that scrolls naturally with the document. */
+  @supports (animation-timeline: scroll()) {
+    body::before,
+    body::after {
+      position: fixed;
+      inset: -320px 0;
+    }
+
+    body::before {
+      animation: distant-stars linear both;
+      animation-timeline: scroll(root);
+    }
+
+    body::after {
+      animation: star-glow 5s ease-in-out infinite alternate, near-stars linear both;
+      animation-timeline: auto, scroll(root);
+    }
+  }
+}
+
+@keyframes distant-stars {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100px); }
+}
+
+@keyframes near-stars {
+  from { transform: translateY(0); }
+  to { transform: translateY(-300px); }
+}
+
+@layer base {
+  :is(a, button, summary):focus-visible {
+    outline: 2px solid #fb7185;
+    outline-offset: 5px;
+  }
+}
+@layer components {
+  .surface-card {
+    @apply border border-slate-700/70 bg-gray-800/80 transition-colors duration-200 hover:border-rose-400/40;
+  }
+  .action-link {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-slate-600 px-3 py-2 text-sm font-medium text-slate-200 transition-colors duration-200 hover:border-rose-400/60 hover:bg-rose-400/10 hover:text-rose-200 active:bg-rose-400/20;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  section { opacity: 1 !important; transform: none !important; }
+}
+
+#root { min-width: 0; overflow-wrap: break-word; overflow-x: clip; }
